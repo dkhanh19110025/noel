@@ -1,0 +1,8 @@
+#!/bin/sh
+# Chỉ tự xuất bản khi commit trực tiếp trên nhánh main của dự án.
+test "$(git symbolic-ref -q HEAD)" = refs/heads/main || exit 0
+
+if ! git push origin refs/heads/main:refs/heads/main; then
+    echo "Commit đã lưu trên máy nhưng chưa đẩy được lên GitHub." >&2
+    echo "Kiểm tra kết nối và chạy git push origin main để thử lại." >&2
+fi

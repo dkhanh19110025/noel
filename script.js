@@ -234,3 +234,31 @@ window.addEventListener("resize", resize);
 document.fonts.ready.then(resize);
 resize();
 setSnow(snowing);
+
+// Chỉ GitHub Pages mới xử lý mẫu sw.js. Khi xem trực tiếp trên máy, bỏ qua bước này.
+if (location.hostname === "dkhanh19110025.github.io" && "serviceWorker" in navigator) {
+  const workers = navigator.serviceWorker;
+  let controlled = Boolean(workers.controller);
+  workers.addEventListener("controllerchange", () => {
+    if (controlled) {
+      if (card.open) history.replaceState({ reopenCard: true }, "");
+      location.reload();
+    }
+    controlled = true;
+  });
+
+  if (history.state?.reopenCard) {
+    history.replaceState(null, "");
+    card.showModal();
+  }
+
+  workers.register("./sw.js", { updateViaCache: "none" }).then(registration => {
+    function checkVersion() {
+      if (!document.hidden && navigator.onLine) {
+        registration.update().catch(() => {}); // Thử lại ở lần kiểm tra tiếp theo.
+      }
+    }
+    setInterval(checkVersion, 30000);
+    document.addEventListener("visibilitychange", checkVersion);
+  }).catch(error => console.warn("Không thể bật tự cập nhật thiệp", error));
+}
