@@ -10,7 +10,6 @@ const fullscreen = document.getElementById("fullscreen");
 const openCard = document.getElementById("open-card");
 const header = document.querySelector("header");
 
-document.getElementById("recipient").textContent = recipient;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const touch = matchMedia("(pointer: coarse)");
 const pointers = new Map();
